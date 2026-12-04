@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Item | Spice Grill</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container flex items-center justify-between">
+    <a href="index.html" class="logo">Spice <span>Grill</span></a>
+    <nav class="nav flex items-center gap-4">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html" class="cart-btn">Cart <span class="cart-badge">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="padding-top:100px; padding-bottom:100px;" id="item-main"></main>
+
+<footer class="site-footer"><div class="container"><p>© 2026 Spice Grill.</p></div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  const id = new URLSearchParams(window.location.search).get('id');
+  const f = foods.find(x => x.id === id) || foods[0];
+  document.getElementById('item-main').innerHTML = `
+    <a href="menu.html" style="font-size:0.8rem;text-transform:uppercase;font-weight:700;color:var(--red);">← Back to Menu</a>
+    <div class="product-row" style="margin-top:2rem;">
+      <div><img src="${f.image}" alt="${f.name}" style="border-radius:28px;box-shadow:0 25px 60px rgba(230,57,34,0.2);"></div>
+      <div>
+        <span class="tag">${f.category}</span>
+        <h1 style="font-family:'Fredoka',sans-serif;font-size:3.5rem;line-height:0.95;letter-spacing:-0.03em;margin-bottom:1rem;">${f.name}</h1>
+        <p style="color:var(--muted);font-size:1.1rem;line-height:1.7;">${f.desc}</p>
+        <div class="feature-row"><span>Fresh daily</span><span>Spicy option</span><span>Pickup ready</span></div>
+        <div style="font-family:'Fredoka',sans-serif;font-size:2.5rem;color:var(--red);margin:1.5rem 0;">$${f.price}</div>
+        <button onclick="addToCart(foods.find(x=>x.id==='${f.id}'))" class="btn-red">Add to Order</button>
+      </div>
+    </div>
+  `;
+</script>
+</body>
+</html>
